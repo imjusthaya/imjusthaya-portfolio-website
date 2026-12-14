@@ -1,0 +1,19 @@
+{
+  "name": "haya-portfolio-world",
+  "version": "0.1.0",
+  "description": "A painted, walkable planet portfolio (Three.js + Vite)",
+  "scripts": {
+    "gen": "node scripts/generate.mjs",
+    "dev": "node scripts/generate.mjs && vite",
+    "build": "node scripts/generate.mjs && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  },
+  "private": true,
+  "type": "module"
+}

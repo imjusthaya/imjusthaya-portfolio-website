@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>The village | Haya</title>
+    <meta name="description" content="A small planet, a small village, and everything I've made." />
+  </head>
+  <body>
+    <canvas id="scene" aria-label="3D planet you can walk around"></canvas>
+
+    <!-- TITLE SCREEN -->
+    <section id="title" class="screen hidden">
+      <h1 id="title-text" aria-label="Site title"></h1>
+      <p id="title-sub"></p>
+      <button id="enter" class="enter-btn" disabled>enter</button>
+    </section>
+
+    <!-- LOADING SCREEN (hand-drawn doodle, swap the SVG for your own) -->
+    <section id="loading" class="screen">
+      <div class="loading-box">
+        <svg viewBox="0 0 120 90" width="120" height="90" fill="none" stroke="#1d2226" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 20 L104 17 L106 72 L12 74 Z" />
+          <path d="M15 22 L60 52 L103 20" />
+          <path d="M14 73 L48 46" />
+          <path d="M105 71 L72 45" />
+        </svg>
+        <div class="loading-text">LOADING</div>
+      </div>
+    </section>
+
+    <!-- GAME HUD -->
+    <div id="hud" class="hidden">
+      <a id="back-link" class="paper-btn text" href="../" title="Back to the normal website">&larr; website</a>
+      <div class="hud-buttons">
+        <button id="btn-menu" class="paper-btn" aria-label="Open the list of places" title="Places">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="5" cy="6" r="1.2"/><circle cx="5" cy="12" r="1.2"/><circle cx="5" cy="18" r="1.2"/><path d="M10 6h11M10 12h11M10 18h11"/></svg>
+        </button>
+        <button id="btn-help" class="paper-btn" aria-label="Show controls" title="Controls">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 9a3.5 3.5 0 1 1 5.2 3c-1 .6-1.7 1.2-1.7 2.5"/><circle cx="12" cy="18.6" r=".6"/></svg>
+        </button>
+      </div>
+
+      <div id="menu" class="paper-panel hidden" role="dialog" aria-label="Places">
+        <h2>Places</h2>
+        <ul id="menu-list"></ul>
+      </div>
+
+      <div id="hint" class="paper-panel">
+        <strong>W A S D</strong> or <strong>arrow keys</strong> to walk &middot; <strong>A / D</strong> turn
+      </div>
+
+      <div id="place-card" class="paper-panel hidden">
+        <h3 id="pc-name"></h3>
+        <p id="pc-desc"></p>
+        <a id="pc-link" class="enter-btn small hidden">open</a>
+        <button id="pc-action" class="enter-btn small hidden" type="button">go</button>
+      </div>
+    </div>
+
+    <div id="fade"></div>
+    <script type="module" src="../src/main.js"></script>
+  </body>
+</html>
